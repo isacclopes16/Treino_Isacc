@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HÍBRIDO — Isacc Lopes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════ SPLASH / LOADING ══════════════ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">🐊</div>
+    <div class="splash-title">HÍBRIDO</div>
+    <div class="splash-sub">ISACC LOPES</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+</div>
+
+<!-- ══════════════ APP SHELL ══════════════ -->
+<div id="app" class="hidden">
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo-mark">🐊</span>
+      <span class="logo-text">HÍBRIDO</span>
+    </div>
+    <div class="topbar-center" id="topbar-date"></div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="btn-history-top" title="Histórico">📊</button>
+      <div class="avatar">IL</div>
+    </div>
+  </header>
+
+  <!-- ══════ VIEWS ══════ -->
+
+  <!-- VIEW: DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="hero-greeting">
+      <div class="hero-label">BOM DIA, ATLETA</div>
+      <div class="hero-week-stats" id="hero-week-stats">
+        <div class="wstat"><span class="wstat-val" id="ws-trainings">0</span><span class="wstat-lbl">treinos</span></div>
+        <div class="wstat-div"></div>
+        <div class="wstat"><span class="wstat-val" id="ws-volume">0</span><span class="wstat-lbl">kg total</span></div>
+        <div class="wstat-div"></div>
+        <div class="wstat"><span class="wstat-val" id="ws-prs">0</span><span class="wstat-lbl">PRs</span></div>
+      </div>
+    </div>
+
+    <!-- TODAY CARD -->
+    <div class="section-label">HOJE</div>
+    <div class="today-card" id="today-card">
+      <div class="today-day" id="today-day-name">—</div>
+      <div class="today-workout-name" id="today-workout-name">Carregando...</div>
+      <div class="today-meta" id="today-meta"></div>
+      <button class="btn-primary" id="btn-start-workout">INICIAR TREINO</button>
+    </div>
+
+    <!-- WEEK STRIP -->
+    <div class="section-label">SEMANA</div>
+    <div class="week-strip" id="week-strip"></div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="section-label">ÚLTIMO TREINO</div>
+    <div id="last-workout-card" class="activity-card-placeholder">
+      <span>Nenhum treino registrado ainda.</span>
+    </div>
+
+    <!-- PR SECTION -->
+    <div class="section-label">MEUS PRs</div>
+    <div id="pr-list" class="pr-grid"></div>
+  </section>
+
+  <!-- VIEW: ACTIVE WORKOUT -->
+  <section class="view" id="view-workout">
+    <div class="workout-header">
+      <button class="back-btn" id="btn-back-workout">←</button>
+      <div>
+        <div class="workout-header-name" id="active-workout-name">Treino</div>
+        <div class="workout-timer" id="workout-timer">00:00</div>
+      </div>
+      <button class="btn-finish" id="btn-finish-workout">FINALIZAR</button>
+    </div>
+
+    <div id="exercise-list" class="exercise-list"></div>
+
+    <button class="btn-add-exercise" id="btn-add-exercise">+ ADICIONAR EXERCÍCIO</button>
+  </section>
+
+  <!-- VIEW: HISTORY -->
+  <section class="view" id="view-history">
+    <div class="view-header">
+      <button class="back-btn" id="btn-back-history">←</button>
+      <h2>HISTÓRICO</h2>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </section>
+
+  <!-- VIEW: SUMMARY CARD (share card) -->
+  <section class="view" id="view-summary">
+    <div class="view-header">
+      <button class="back-btn" id="btn-back-summary">←</button>
+      <h2>RESUMO</h2>
+      <button class="icon-btn" id="btn-download-card" title="Baixar imagem">💾</button>
+    </div>
+
+    <!-- THE SHAREABLE CARD -->
+    <div class="share-card-wrap">
+      <div id="share-card" class="share-card">
+        <div class="sc-header">
+          <span class="sc-logo">🐊 HÍBRIDO</span>
+          <span class="sc-date" id="sc-date"></span>
+        </div>
+        <div class="sc-workout-name" id="sc-workout-name"></div>
+        <div class="sc-stats-row">
+          <div class="sc-stat"><div class="sc-stat-val" id="sc-duration"></div><div class="sc-stat-lbl">DURAÇÃO</div></div>
+          <div class="sc-stat"><div class="sc-stat-val" id="sc-volume"></div><div class="sc-stat-lbl">VOLUME</div></div>
+          <div class="sc-stat"><div class="sc-stat-val" id="sc-sets"></div><div class="sc-stat-lbl">SÉRIES</div></div>
+          <div class="sc-stat"><div class="sc-stat-val" id="sc-prs"></div><div class="sc-stat-lbl">PRs</div></div>
+        </div>
+        <div class="sc-exercises" id="sc-exercises"></div>
+        <div class="sc-muscles" id="sc-muscles"></div>
+        <div class="sc-footer">
+          <span>@isacclp16</span>
+          <span>Porto Franco, MA</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary mt-16" id="btn-copy-card">📋 COPIAR COMO IMAGEM</button>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottomnav">
+    <button class="nav-btn active" data-view="dashboard">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-lbl">Início</span>
+    </button>
+    <button class="nav-btn" data-view="workout-picker">
+      <span class="nav-icon">💪</span>
+      <span class="nav-lbl">Treinar</span>
+    </button>
+    <button class="nav-btn" data-view="history">
+      <span class="nav-icon">📊</span>
+      <span class="nav-lbl">Histórico</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════ MODALS ══════════════ -->
+
+<!-- Modal: Workout Picker -->
+<div class="modal-overlay hidden" id="modal-picker">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>ESCOLHER TREINO</h3>
+      <button class="modal-close" id="close-picker">✕</button>
+    </div>
+    <div id="workout-picker-list" class="picker-list"></div>
+  </div>
+</div>
+
+<!-- Modal: Set Input -->
+<div class="modal-overlay hidden" id="modal-set">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="modal-set-title">ADICIONAR SÉRIE</h3>
+      <button class="modal-close" id="close-set">✕</button>
+    </div>
+    <div class="set-form">
+      <div class="set-field">
+        <label>PESO (kg)</label>
+        <div class="num-input-row">
+          <button class="num-btn" data-target="set-weight" data-delta="-2.5">−</button>
+          <input type="number" id="set-weight" value="0" step="2.5" min="0" />
+          <button class="num-btn" data-target="set-weight" data-delta="2.5">+</button>
+        </div>
+      </div>
+      <div class="set-field">
+        <label>REPS</label>
+        <div class="num-input-row">
+          <button class="num-btn" data-target="set-reps" data-delta="-1">−</button>
+          <input type="number" id="set-reps" value="12" step="1" min="1" />
+          <button class="num-btn" data-target="set-reps" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="set-prev" id="set-prev-info"></div>
+      <button class="btn-primary" id="btn-confirm-set">✓ CONFIRMAR SÉRIE</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Custom Exercise -->
+<div class="modal-overlay hidden" id="modal-add-ex">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>ADICIONAR EXERCÍCIO</h3>
+      <button class="modal-close" id="close-add-ex">✕</button>
+    </div>
+    <input type="text" class="search-input" id="exercise-search" placeholder="Buscar exercício..." />
+    <div id="exercise-search-list" class="picker-list"></div>
+  </div>
+</div>
+
+<!-- Modal: Workout Detail (history) -->
+<div class="modal-overlay hidden" id="modal-detail">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="detail-title">DETALHE</h3>
+      <button class="modal-close" id="close-detail">✕</button>
+    </div>
+    <div id="detail-body"></div>
+    <button class="btn-secondary mt-16" id="btn-detail-share">📸 VER CARD DE RESUMO</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
